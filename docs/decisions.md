@@ -214,7 +214,7 @@ Automated real-input tests must **never send Esc/Enter blindly**: if the target 
 - **Export all data:** a zip in Downloads (revealed in Explorer) with every original PNG under `images/<category>/`, an `index.json` for tools, and a readable `index.md`. PNGs are stored uncompressed since they're already compressed.
 - **Battery saver:** AI work pauses while Windows battery saver is on (setting, default on). The badge and tray say why; the 30 s heartbeat resumes work when it turns off.
 - **Disk full:** a failed save keeps the capture pending in the popup with the error shown (retry or Esc); downloads check free space first, leaving a 500 MB margin.
-- **Release pipeline:** `.github/workflows/release.yml` (typecheck, clippy with warnings as errors, tests, installer, SHA-256 checksums, draft release on tags) with a ready slot for SignPath signing. Details in `RELEASE.md`.
+- **Release pipeline:** `.github/workflows/release.yml` (typecheck, clippy with warnings as errors, tests, installer, SHA-256 checksums, draft release on tags) with a ready slot for SignPath signing. Details in [releasing.md](releasing.md). (This workflow is not in this repository yet.)
 
 ### Final measurements (this laptop: Core Ultra 7 155U, integrated graphics, Windows 11)
 

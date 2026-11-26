@@ -8,7 +8,8 @@ Want to pick something up? Comment on its issue (or open one), and see [CONTRIBU
 
 | Item | Area | Difficulty | Where |
 | --- | --- | --- | --- |
-| **Code signing (confirmed).** Apply to SignPath Foundation and sign release builds, so SmartScreen stops warning. | Packaging | medium | `.github/workflows/release.yml`, [docs/releasing.md](docs/releasing.md) |
+| **CI and first release.** Add the CI and release workflows described in docs/releasing.md and publish the first installer on GitHub Releases. | Packaging | medium | new `.github/workflows/`, [docs/releasing.md](docs/releasing.md) |
+| **Code signing (confirmed).** Apply to SignPath Foundation and sign release builds, so SmartScreen stops warning. | Packaging | medium | `.github/workflows/release.yml` (to be added), [docs/releasing.md](docs/releasing.md) |
 | **Hands-on hardware checks (confirmed).** Multi-monitor, mixed-DPI setups, Windows 10, and a real 8 GB laptop. | Testing | easy | [docs/testing.md](docs/testing.md) (items marked ⚠️) |
 | **Choose the library location (confirmed).** Let people keep their library on another drive or a synced folder. | Core | medium | `src-tauri/src/lib.rs` (data dir), `src-tauri/src/state.rs`, Settings › Storage |
 | **Import existing screenshots (confirmed).** Pick a folder of PNG/JPG files and queue them for OCR and filing. | Core | medium | `src-tauri/src/capture/store.rs`, `src-tauri/src/queue.rs` |
@@ -42,7 +43,7 @@ Want to pick something up? Comment on its issue (or open one), and see [CONTRIBU
 | Expand and collapse a focused card from the keyboard (today Enter opens the image). | Accessibility | easy | `src/components/CardGrid.tsx`, `ScreenshotCard.tsx` |
 | Re-enable the jsx-a11y lint rules and fix what they find, rule by rule. | Accessibility | medium | `.oxlintrc.json`, `src/` |
 | Component tests for the filter bar's row fitting and the card expand/collapse. | Testing | medium | `src/components/FilterBar.tsx`, `ScreenshotCard.tsx` (Vitest + Testing Library) |
-| Add a `cargo audit` job to CI. | Testing | easy | `.github/workflows/ci.yml` |
+| Add a `cargo audit` job to CI. | Testing | easy | `.github/workflows/ci.yml` (once CI is added) |
 | Large libraries: the feed reloads every loaded card after each change; load only what changed, or virtualize the grid. | Performance | medium | `src/views/Feed.tsx`, `src/components/CardGrid.tsx` |
 | A short user guide in `docs/` with real screenshots of each workflow. | Docs | easy | `docs/`, `docs/images/CHECKLIST.md` |
 | A winget manifest so people can `winget install ClipNest`. | Packaging | easy | new `packaging/winget/` |

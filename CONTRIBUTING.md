@@ -25,7 +25,7 @@ Project layout and how the parts fit together: [docs/architecture.md](docs/archi
 
 ## Before you open a pull request
 
-Run the same checks as CI:
+Run these checks. There is no CI in this repository yet, so they are the only automatic gate:
 
 ```bash
 pnpm lint
@@ -63,14 +63,14 @@ For UI or capture changes, also try the change in the running app, ideally in bo
 
 ## Proposing a feature
 
-Open a [feature request](https://github.com/reportedguy/clipnest/issues/new?template=feature_request.yml) describing the problem first, before writing much code. [ROADMAP.md](ROADMAP.md) lists what's planned and where help is wanted.
+Open a [feature request](https://github.com/sha-dow-Monarch/clipnest/issues/new) describing the problem first, before writing much code. [ROADMAP.md](ROADMAP.md) lists what's planned and where help is wanted.
 
 ## Reporting a bug
 
-Open a [bug report](https://github.com/reportedguy/clipnest/issues/new?template=bug_report.yml) with your Windows version, ClipNest version (Settings › About), steps to reproduce, and what you expected. Logs are in `%APPDATA%\com.reportedsnipping.desktop\logs\`; check them for anything private before attaching.
+Open a [bug report](https://github.com/sha-dow-Monarch/clipnest/issues/new) with your Windows version, ClipNest version (Settings › About), steps to reproduce, and what you expected. Logs are in `%APPDATA%\com.reportedsnipping.desktop\logs\`; check them for anything private before attaching.
 
 Security problems: please don't open a public issue. See [SECURITY.md](SECURITY.md).
 
 ## Good first issues
 
-Issues labelled [`good first issue`](https://github.com/reportedguy/clipnest/labels/good%20first%20issue) are small and well scoped. Comment on one to claim it, and ask questions in the issue if anything is unclear.
+Issues labelled [`good first issue`](https://github.com/sha-dow-Monarch/clipnest/labels/good%20first%20issue) are small and well scoped. Comment on one to claim it, and ask questions in the issue if anything is unclear.

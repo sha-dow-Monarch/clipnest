@@ -1,8 +1,11 @@
 # Changelog
 
-All notable changes to ClipNest are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Versions before 0.3.1 were shared privately, and those before 0.3.0 under the working name "Reported Snipping". Only 0.3.1 and later are published on GitHub.
+All notable changes to ClipNest are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Versions before 0.3.1 were shared privately, and those before 0.3.0 under the working name "Reported Snipping". No version has been released from this repository yet: the entries from 0.3.1 down are the history of the original ClipNest project. The CI workflows and issue templates listed under 0.3.1 are not part of this repository.
 
 ## [Unreleased]
+
+### Changed
+- The project is now maintained at https://github.com/sha-dow-Monarch/clipnest. Docs updated to match: no release is published yet, and CI, the release workflow and issue templates are not set up yet.
 
 ## [0.3.1] - 2026-10-19
 
@@ -65,5 +68,4 @@ First public release.
 - Deadlines with reminders, and full-text search.
 - Daily backups with automatic recovery, "Export all data", pause on battery saver, Windows installer.
 
-[Unreleased]: https://github.com/reportedguy/clipnest/compare/v0.3.1...HEAD
-[0.3.1]: https://github.com/reportedguy/clipnest/releases/tag/v0.3.1
+[Unreleased]: https://github.com/sha-dow-Monarch/clipnest/commits/main

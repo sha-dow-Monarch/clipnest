@@ -56,7 +56,7 @@ Cards can be focused and moved between with the arrow keys; Enter opens the imag
 
 Run [cargo-audit](https://github.com/rustsec/rustsec/tree/main/cargo-audit) on every pull request so known-vulnerable Rust dependencies are caught. Today it reports only informational warnings for Linux-only crates; keep those as warnings.
 
-**Where:** `.github/workflows/ci.yml` (for example with `rustsec/audit-check`).
+**Where:** `.github/workflows/ci.yml`, once CI is added (for example with `rustsec/audit-check`).
 
 ## 7. Tray item "Open last capture"
 
@@ -70,7 +70,7 @@ Add a tray menu item that opens the main window with the most recent screenshot 
 
 **Labels:** good first issue, help wanted, packaging
 
-Let people install with `winget install ClipNest`. Write the manifest for the latest release and document how to update it per release.
+Let people install with `winget install ClipNest`. Once the first release is published, write the manifest for it and document how to update it per release.
 
 **Where:** new `packaging/winget/`, [docs/releasing.md](releasing.md). See the [winget-pkgs](https://github.com/microsoft/winget-pkgs) contribution guide.
 

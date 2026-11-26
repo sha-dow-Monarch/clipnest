@@ -4,7 +4,11 @@
   "version": "0.3.1",
   "description": "Local-first screenshot organizer for Windows with an on-device AI",
   "license": "MIT",
-  "author": "Jatin Gupta",
+  "author": "Ashu Kumar",
+  "contributors": [
+    "Jatin Gupta (original author)"
+  ],
+  "repository": "https://github.com/sha-dow-Monarch/clipnest",
   "type": "module",
   "scripts": {
     "dev": "vite",

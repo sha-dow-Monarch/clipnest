@@ -7,13 +7,12 @@
 <p align="center">
   <strong>Save anything on your screen in a second. Find it again when you need it.</strong><br>
   A local-first screenshot organizer for Windows, with a small AI that runs on your own computer.<br>
-  <sub>ClipNest by <a href="https://github.com/reportedguy">reportedguy</a></sub>
+  <sub>Maintained by <a href="https://github.com/sha-dow-Monarch">sha-dow-Monarch</a> · based on ClipNest by Jatin Gupta</sub>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <a href="https://github.com/reportedguy/clipnest/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/reportedguy/clipnest"></a>
-  <a href="https://github.com/reportedguy/clipnest/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/reportedguy/clipnest/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Release: not yet published" src="https://img.shields.io/badge/release-not%20yet%20published-lightgrey">
   <img alt="Platform: Windows 10/11" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d4">
   <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
 </p>
@@ -66,13 +65,14 @@ It's for anyone who screenshots to remember: students, designers, developers, ma
 
 ## Install
 
+> **No release yet.** This repository hasn't published a release, so there's no installer to download. For now, [build ClipNest from source](#build-from-source) and run the installer that build creates.
+
 ClipNest runs on **Windows 10 and 11, 64-bit (Intel or AMD)** with 8 GB of memory or more. You need about 2 to 4 GB of free disk space, mostly for the AI model, and internet once to download it.
 
-1. Download `ClipNest_<version>_x64-setup.exe` from the [latest release](https://github.com/reportedguy/clipnest/releases/latest).
-2. Optional: check the download. In PowerShell, run `Get-FileHash .\ClipNest_<version>_x64-setup.exe -Algorithm SHA256` and compare the result with `SHA256SUMS.txt` on the release page.
-3. Double-click the installer. It installs for your user only and needs no admin rights. On Windows 10 it downloads the WebView2 runtime if it's missing.
+1. Follow [Build from source](#build-from-source) and run `pnpm tauri build`.
+2. Open `src-tauri\target\release\bundle\nsis\` and double-click `ClipNest_<version>_x64-setup.exe`. It installs for your user only and needs no admin rights. On Windows 10 it downloads the WebView2 runtime if it's missing.
 
-**"Windows protected your PC"**: ClipNest isn't code-signed yet, so Windows SmartScreen warns about any new download it hasn't seen before. If you downloaded the installer from this repository's Releases page (and, ideally, the checksum matches), click **More info**, then **Run anyway**. Never run a ClipNest installer from anywhere else.
+**"Windows protected your PC"**: ClipNest isn't code-signed, so Windows SmartScreen may warn about an installer it hasn't seen before. For an installer you built yourself, click **More info**, then **Run anyway**. Never run a ClipNest installer from a source you don't trust.
 
 macOS and Linux aren't supported yet; see the [roadmap](ROADMAP.md).
 
@@ -97,7 +97,7 @@ Prerequisites (Windows 10/11):
 - WebView2 runtime (preinstalled on Windows 11)
 
 ```bash
-git clone https://github.com/reportedguy/clipnest.git
+git clone https://github.com/sha-dow-Monarch/clipnest.git
 cd clipnest
 pnpm install
 pnpm tauri dev        # run with hot reload
@@ -192,15 +192,16 @@ The data folder keeps ClipNest's old development name so existing libraries keep
 
 See [ROADMAP.md](ROADMAP.md). Near-term highlights:
 
-1. Code signing, so Windows stops showing the SmartScreen warning.
-2. macOS support (the platform layer is already split behind traits).
-3. Hands-on testing on multi-monitor, mixed-DPI setups and a real 8 GB laptop.
-4. Import a folder of existing screenshots.
-5. Choose where the library is stored.
+1. Set up CI and publish the first release with a downloadable installer.
+2. Code signing, so Windows stops showing the SmartScreen warning.
+3. macOS support (the platform layer is already split behind traits).
+4. Hands-on testing on multi-monitor, mixed-DPI setups and a real 8 GB laptop.
+5. Import a folder of existing screenshots.
+6. Choose where the library is stored.
 
 ## Contributing
 
-Contributions are welcome, from typo fixes to features. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, code style and the pull-request checklist. Issues labelled [`good first issue`](https://github.com/reportedguy/clipnest/labels/good%20first%20issue) are a good place to start. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md), and report security problems privately as described in [SECURITY.md](SECURITY.md).
+Contributions are welcome, from typo fixes to features. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, code style and the pull-request checklist. Issues labelled [`good first issue`](https://github.com/sha-dow-Monarch/clipnest/labels/good%20first%20issue) are a good place to start. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md), and report security problems privately as described in [SECURITY.md](SECURITY.md).
 
 ## FAQ and troubleshooting
 
@@ -220,6 +221,6 @@ Contributions are welcome, from typo fixes to features. Read [CONTRIBUTING.md](C
 
 ## License and acknowledgements
 
-ClipNest is released under the [MIT License](LICENSE). Copyright (c) 2026 Jatin Gupta.
+This repository is maintained by [sha-dow-Monarch](https://github.com/sha-dow-Monarch). It is based on ClipNest, originally created by Jatin Gupta and released under the [MIT License](LICENSE). The original copyright notice is kept in [LICENSE](LICENSE), as the license requires.
 
 It stands on the work of [llama.cpp](https://github.com/ggml-org/llama.cpp), the [Qwen](https://huggingface.co/Qwen) models, [Tauri](https://tauri.app), [React](https://react.dev), [Radix UI](https://www.radix-ui.com), [Lucide](https://lucide.dev), [SQLite](https://sqlite.org), and the Inter and Bricolage Grotesque typefaces. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for licenses and sources.

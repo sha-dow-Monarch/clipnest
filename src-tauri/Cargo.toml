@@ -2,9 +2,9 @@
 name = "clipnest"
 version = "0.3.1"
 description = "Local-first screenshot organizer for Windows with an on-device AI"
-authors = ["Jatin Gupta"]
+authors = ["Ashu Kumar", "Jatin Gupta"]
 license = "MIT"
-repository = "https://github.com/reportedguy/clipnest"
+repository = "https://github.com/sha-dow-Monarch/clipnest"
 edition = "2021"
 publish = false
 

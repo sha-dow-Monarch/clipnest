@@ -1,5 +1,7 @@
 # Releasing ClipNest (Windows)
 
+> **Status:** no release has been published from this repository yet, and the GitHub Actions files this page describes (`.github/workflows/ci.yml`, `.github/workflows/release.yml`, `.github/dependabot.yml`) are not in the repository yet. Until they are added, build the installer locally, run the checks from [CONTRIBUTING.md](../CONTRIBUTING.md) by hand, and create the release on GitHub yourself, attaching the `.exe` and a `SHA256SUMS.txt` (`Get-FileHash <file> -Algorithm SHA256`).
+
 ## Build locally
 
 ```bash
@@ -13,7 +15,7 @@ The AI engine and model are **not** in the installer. They're downloaded once, a
 
 ## Releasing a new version
 
-1. Make sure `main` is green in CI and `CHANGELOG.md` lists the changes under "Unreleased".
+1. Make sure `main` passes the checks (in CI once it exists, otherwise locally) and `CHANGELOG.md` lists the changes under "Unreleased".
 2. Pick the version ([SemVer](https://semver.org): fixes bump the patch, features the minor).
 3. Set it in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`, and run `cargo update -p clipnest --offline` in `src-tauri/` so `Cargo.lock` follows.
 4. In `CHANGELOG.md`, rename "Unreleased" to `## [x.y.z] - YYYY-MM-DD`, add a fresh empty "Unreleased" above it, and update the links at the bottom.
@@ -24,10 +26,12 @@ git tag vx.y.z
 git push origin vx.y.z
 ```
 
-6. The Release workflow builds the installer, writes `SHA256SUMS.txt`, and creates a **draft** release named "ClipNest vx.y.z" with the changelog section as its notes. It fails early if the tag doesn't match the version in `tauri.conf.json`.
+6. Once the release workflow is added, it builds the installer, writes `SHA256SUMS.txt`, and creates a **draft** release named "ClipNest vx.y.z" with the changelog section as its notes. It fails early if the tag doesn't match the version in `tauri.conf.json`.
 7. On GitHub, open Releases, check the draft (notes, the `.exe` and `SHA256SUMS.txt`), download the installer once to test it, then press **Publish release**.
 
-## CI
+## CI (to be added)
+
+These files don't exist yet. Once added, they should do the following:
 
 - `.github/workflows/ci.yml` runs on every push to `main` and every pull request: UI lint, formatting, types, unit tests and build on Linux; rustfmt, clippy (warnings are errors) and Rust tests on Windows.
 - `.github/workflows/release.yml` runs on `v*` tags (and by hand from the Actions tab, without creating a release) and does the steps above.
@@ -43,8 +47,8 @@ Unsigned installers run fine, but Windows **SmartScreen** shows "Windows protect
 
 [SignPath Foundation](https://signpath.org) provides free code-signing certificates and signing to qualifying open-source projects. As of this writing, the main conditions are:
 
-- the repository is **public** and uses an **OSI-approved open-source license** (this repo has no license yet; adding one, e.g. MIT or Apache-2.0, is the owner's decision);
-- releases are built by CI from the public source (the workflow above does this);
+- the repository is **public** and uses an **OSI-approved open-source license** (this repo uses the MIT License, which qualifies);
+- releases are built by CI from the public source (the release workflow described above would do this once it's added);
 - the project applies, is accepted, and follows their policies (e.g. signing only release builds of its own code).
 
 Check signpath.org for the current terms before applying.

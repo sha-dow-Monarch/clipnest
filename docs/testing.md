@@ -7,7 +7,7 @@ pnpm lint && pnpm format:check && pnpm typecheck && pnpm test   # UI: lint, form
 cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```
 
-The Rust tests cover migrations, FTS sync, category rules, settings, DPI and crop math, the queue, deadlines, downloads and backups. CI runs all of the above on every push and pull request.
+The Rust tests cover migrations, FTS sync, category rules, settings, DPI and crop math, the queue, deadlines, downloads and backups. There is no CI in this repository yet, so run all of the above locally before every pull request.
 
 Spikes (rerunnable; they write their output to `.spikes/`):
 
